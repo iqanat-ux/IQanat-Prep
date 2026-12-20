@@ -175,10 +175,20 @@ label.lesson{cursor:pointer;align-items:center}
 .swatch[data-palette="blue"] i{background:#5a78ee}.swatch[data-palette="green"] i{background:#36895f}.swatch[data-palette="gray"] i{background:#8c8c8c}
 .swatch[aria-checked="true"]{box-shadow:inset 0 0 0 2px var(--accent2);font-weight:600}
 .swatch:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.set-tabs{justify-content:flex-start;margin-bottom:16px}
+.card details{border-top:1px solid var(--line);padding:12px 0}.card details:first-of-type{border-top:0;padding-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+details ol,details ul,details p{line-height:1.7;font-size:13.5px;margin:10px 0 0}details ol,details ul{padding-left:20px}
+.code-box{width:100%;margin-top:12px;font-size:12px;resize:vertical;word-break:break-all}
+.opt{display:flex;gap:7px;align-items:center;font-size:13px}
+summary{display:flex;align-items:center;gap:9px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:6px;height:6px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;flex:none}
+details[open]>summary::before{transform:rotate(45deg)}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol><symbol id="i-schedule" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol><symbol id="i-notes" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></symbol><symbol id="i-activity" viewBox="0 0 24 24"><path d="M4 20v-7M10 20V5M16 20v-10M21 20H3"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M4 20h16"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol><symbol id="i-schedule" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol><symbol id="i-notes" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></symbol><symbol id="i-activity" viewBox="0 0 24 24"><path d="M4 20v-7M10 20V5M16 20v-10M21 20H3"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M4 20h16"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></symbol></svg>
 <div class="app">
 <header class="top"><div class="brand">IQANAT<span> PREP</span></div><div class="top-actions"><span class="sub" id="todayLabel"></span><button class="icon-btn theme-toggle" id="themeBtn" title="Сменить тему" aria-label="Сменить тему"><svg class="ico i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button></div></header>
 <div class="layout">
@@ -188,6 +198,7 @@ label.lesson{cursor:pointer;align-items:center}
 <main>
 <section class="page active" id="page-home">
 <div class="heading"><div><h1>Обзор</h1><div class="sub">Твоя подготовка к IQanat</div></div><button class="btn primary" id="quickStart"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Начать занятие</button></div>
+<div class="card row" id="backupHint" hidden style="justify-content:space-between;margin-bottom:14px"><span id="backupText"></span><button class="btn small" id="backupGo">Сделать копию</button></div>
 <div class="grid stats">
 <div class="card"><div class="stat-label">Время за неделю</div><div class="stat-value" id="weekTime">0 ч</div></div>
 <div class="card"><div class="stat-label">Занятий за неделю</div><div class="stat-value" id="weekSessions">0</div></div>
@@ -239,14 +250,47 @@ label.lesson{cursor:pointer;align-items:center}
 </section>
 <section class="page" id="page-settings">
 <div class="heading"><div><h1>Настройки</h1><div class="sub">Настрой сервис под себя</div></div></div>
-<div class="card">
+<div class="mode-tabs set-tabs"><button class="active" data-stab="main">Основные</button><button data-stab="data">Данные</button></div>
+<div class="card" id="setMain">
 <div class="settings-row"><div><b>Оформление</b><div class="sub">Светлая или тёмная тема</div></div><select class="field" id="themeSelect"><option value="dark">Тёмная</option><option value="light">Светлая</option></select></div>
 <div class="settings-row"><div><b>Цвет</b><div class="sub">Палитра интерфейса</div></div><div class="swatches" role="radiogroup" aria-label="Цветовая палитра"><button class="swatch" role="radio" data-palette="blue"><i></i>Синяя</button><button class="swatch" role="radio" data-palette="green"><i></i>Зелёная</button><button class="swatch" role="radio" data-palette="gray"><i></i>Серая</button></div></div>
 <div class="settings-row"><div><b>Работа Pomodoro</b><div class="sub">Продолжительность фокус-сессии</div></div><input class="field" id="workMinutes" type="number" min="1" max="180" value="35" style="width:85px"></div>
 <div class="settings-row"><div><b>Отдых Pomodoro</b><div class="sub">Продолжительность перерыва</div></div><input class="field" id="breakMinutes" type="number" min="1" max="60" value="5" style="width:85px"></div>
 <div class="settings-row"><div><b>Уведомление</b><div class="sub">Звук при окончании этапа таймера</div></div><input type="checkbox" id="soundToggle" checked></div>
-<div class="row" style="justify-content:space-between;margin-top:16px"><span class="row"><button class="btn" id="exportData"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Экспорт данных</button><button class="btn" id="importData"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Импорт данных</button><input type="file" id="importFile" accept="application/json,.json" hidden></span><button class="btn" id="resetData">Сбросить все данные</button></div>
-<div class="notice">Данные хранятся только в этом браузере. Чтобы не потерять прогресс или перенести его на другое устройство, сделай экспорт, а на новом устройстве — импорт.</div>
+<div class="settings-row"><div><b>Сброс</b><div class="sub">Удалить расписание, заметки и историю</div></div><button class="btn" id="resetData">Сбросить все данные</button></div>
+</div>
+<div id="setData" hidden>
+<div class="card"><h2 class="section-title">Резервная копия</h2><div class="sub" id="dataInfo" style="margin-bottom:14px;line-height:1.5"></div>
+<div class="row"><button class="btn primary" id="dlFile"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Скачать файл</button><button class="btn" id="copyCode"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать текстом</button></div>
+<textarea class="field code-box" id="exportCode" readonly hidden rows="4"></textarea></div>
+<div class="card" style="margin-top:14px"><h2 class="section-title">Загрузить данные</h2>
+<div class="row" style="margin-bottom:12px;gap:18px"><label class="opt"><input type="radio" name="impMode" value="merge" checked> Объединить с текущими</label><label class="opt"><input type="radio" name="impMode" value="replace"> Заменить текущие</label></div>
+<button class="btn" id="loadFile"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Выбрать файл</button><input type="file" id="importFile" accept=".json,application/json" hidden>
+<textarea class="field code-box" id="pasteCode" rows="4" placeholder="Или вставь сюда код, который начинается с IQP1:"></textarea>
+<div class="editor-actions"><button class="btn" id="loadCode">Загрузить из текста</button></div></div>
+<div class="card" style="margin-top:14px"><h2 class="section-title">Как перенести данные</h2>
+<details open><summary>Способ 1</summary><ul>
+<li>На старом устройстве открой «Настройки → Данные» и нажми «Скачать файл». Файл с датой в названии появится в папке «Загрузки».</li>
+<li>Передай файл на новый компьютер: мессенджер, облако или почта.</li>
+<li>На новом устройстве открой сайт по той же ссылке и перейди в «Настройки → Данные».</li>
+<li>Выбери режим: «Заменить», если на новом устройстве ещё ничего нет, или «Объединить», если ты уже занимался и там (подробнее об этих функциях ниже).</li>
+<li>Нажми «Выбрать файл», укажи скачанный файл и подтверди. Страница обновится, и всё будет на месте!</li>
+</ul></details>
+<details><summary>Способ 2</summary><p>Нажми «Скопировать текстом» и отправь код в мессенджер. На другом устройстве вставь его в поле «Или вставь сюда код» и нажми «Загрузить из текста».</p></details>
+<details><summary>Что входит в копию</summary><ul>
+<li><b>Все данные:</b> расписание и отметки о выполнении, история занятий, заметки (в том числе закреплённые).</li>
+<li><b>Настройки:</b> время работы и отдыха в Pomodoro, звук, тема (светлая или тёмная) и цветовая палитра.</li>
+<li>Текущий отсчёт на таймере в копию не попадает. Несохранённое время секундомера нажми «Сохранить» до копирования.</li>
+</ul><p>В режиме «Заменить» настройки переносятся вместе с данными. В режиме «Объединить» твои текущие настройки остаются прежними.</p></details>
+<details><summary>Что значит «Объединить» и «Заменить»</summary><p><b>Объединить</b> добавляет занятия, заметки и расписание из файла к твоим и ничего не удаляет. Повторные записи не дублируются. <b>Заменить</b> полностью стирает текущие данные и ставит данные из файла.</p></details>
+<details><summary>Рекомендации</summary><ul>
+<li>Делай копию раз в неделю и перед любой очисткой браузера или переустановкой системы.</li>
+<li>Всегда открывай сервис по одной и той же ссылке. Другая ссылка — это другое хранилище, и там будет пусто.</li>
+<li>Не пользуйся режимом инкогнито: данные там удаляются при закрытии окна.</li>
+<li>Не очищай «данные сайтов» и «cookie» в браузере без свежей копии.</li>
+<li>Храни две-три последние копии, например в облаке. Так можно вернуться назад, если что-то пошло не так.</li>
+<li>Данные не синхронизируются сами. Если занимаешься на двух устройствах, периодически переноси их и выбирай «Объединить».</li>
+</ul></details></div>
 </div>
 </section>
 </main>
@@ -261,8 +305,16 @@ const defaultSchedule=[
 ['Четверг','Математическая грамотность',90],['Пятница','Химия',60],['Пятница','English',30],
 ['Суббота','English',45],['Суббота','Критическое мышление',45]];
 const subjects=['Математическая грамотность','Химия','English','Критическое мышление'];
-function loadData(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');return d&&Array.isArray(d.schedule)&&Array.isArray(d.sessions)?Object.assign({theme:'dark',notes:[],work:35,rest:5,sound:true},d):null}catch(e){return null}}
-let data=loadData()||{theme:'dark',schedule:defaultSchedule.map((x,i)=>({id:i+1,day:x[0],subject:x[1],minutes:x[2],done:{}})),sessions:[],notes:[],work:35,rest:5,sound:true};
+const DATA_VERSION=2;
+function migrate(d){
+ if(!d||!Array.isArray(d.schedule)||!Array.isArray(d.sessions))return null;
+ d=Object.assign({theme:'dark',palette:'blue',notes:[],work:35,rest:5,sound:true,lastBackup:0},d);
+ if(!Array.isArray(d.notes))d.notes=[];
+ const v=d.v||1;
+ // Будущие миграции формата добавлять сюда: if(v<3){ ...преобразовать d... }
+ d.v=DATA_VERSION;return d}
+function loadData(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');return migrate(d)}catch(e){return null}}
+let data=loadData()||{theme:'dark',schedule:defaultSchedule.map((x,i)=>({id:i+1,day:x[0],subject:x[1],minutes:x[2],done:{}})),sessions:[],notes:[],work:35,rest:5,sound:true,v:DATA_VERSION,lastBackup:0};
 let timerMode='stopwatch',running=false,elapsed=0,remaining=0,interval=null,lastTick=0,pomoStage='work',pomoCycles=0;
 const $=id=>document.getElementById(id);
 const todayKey=d=>{let x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
@@ -291,7 +343,7 @@ let now=new Date(),monday=new Date(now);monday.setDate(now.getDate()-((now.getDa
 $('weekTime').textContent=(secs/3600).toFixed(1)+' ч';$('weekSessions').textContent=week.length;$('activeDays').textContent=new Set(week.map(s=>s.date)).size;
 $('subjectProgress').innerHTML=allSubjects().map(sub=>{let plan=data.schedule.filter(x=>x.subject===sub).reduce((a,x)=>a+x.minutes,0),done=week.filter(x=>x.subject===sub).reduce((a,x)=>a+x.seconds,0)/60,pct=plan?Math.min(100,done/plan*100):0;return `<div class="subject-row"><span class="subject-name">${sj(sub)}</span><span class="subject-time">${Math.round(done)} / ${plan} мин</span><div class="bar"><i style="width:${pct}%"></i></div></div>`}).join('');
 let today=dayNames[now.getDay()],lessons=data.schedule.filter(x=>x.day===today);$('todayLessons').innerHTML=lessons.length?lessons.map(x=>{const tk=todayKey(now);return `<label class="lesson"><span class="row" style="gap:9px;flex-wrap:nowrap"><input class="done" type="checkbox" data-check="${x.id}" data-date="${tk}" ${x.done&&x.done[tk]?'checked':''}><span>${sj(x.subject)}${x.note?`<small>${esc(x.note)}</small>`:''}</span></span><small>${x.minutes} мин</small></label>`}).join(''):'<div class="empty">На сегодня занятий по плану нет.</div>';
-let recent=[...data.sessions].sort((a,b)=>b.started-a.started).slice(0,5);$('recentSessions').innerHTML=recent.length?recent.map(s=>`<div class="lesson" style="margin-top:8px"><span>${sj(s.subject)}<br><small>${new Date(s.started).toLocaleDateString('ru-RU')}</small></span><b>${Math.round(s.seconds/60)} мин</b></div>`).join(''):'<div class="empty">Здесь появятся занятия после работы с таймером.</div>';
+updateBackupHint();let recent=[...data.sessions].sort((a,b)=>b.started-a.started).slice(0,5);$('recentSessions').innerHTML=recent.length?recent.map(s=>`<div class="lesson" style="margin-top:8px"><span>${sj(s.subject)}<br><small>${new Date(s.started).toLocaleDateString('ru-RU')}</small></span><b>${Math.round(s.seconds/60)} мин</b></div>`).join(''):'<div class="empty">Здесь появятся занятия после работы с таймером.</div>';
 }
 function dateForScheduleDay(day){
  const now=new Date(),monday=new Date(now);
@@ -462,7 +514,6 @@ $('workMinutes').value=data.work;$('breakMinutes').value=data.rest;$('soundToggl
 $('workMinutes').onchange=e=>{data.work=Math.max(1,Math.min(180,Number(e.target.value)||35));e.target.value=data.work;if(timerMode==='pomodoro'&&pomoStage==='work'&&!running)remaining=data.work*60;save();updateClock()};
 $('breakMinutes').onchange=e=>{data.rest=Math.max(1,Math.min(60,Number(e.target.value)||5));e.target.value=data.rest;if(timerMode==='pomodoro'&&pomoStage==='break'&&!running)remaining=data.rest*60;save();updateClock()};
 $('soundToggle').onchange=e=>{data.sound=e.target.checked;save()};
-$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='iqanat-prep-backup.json';a.click();URL.revokeObjectURL(a.href)};
 $('resetData').onclick=()=>{if(confirm('Удалить расписание и всю историю занятий? Это действие нельзя отменить.')){localStorage.removeItem(KEY);location.reload()}};
 let noteEdit=null;
 const fmtD=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
@@ -495,8 +546,34 @@ $('quickNoteBtn').onclick=()=>{if(addNote($('timerSubject').value,$('quickNote')
 $('quickNote').onkeydown=e=>{if(e.key==='Enter')$('quickNoteBtn').click()};
 document.addEventListener('change',e=>{const c=e.target;if(c.matches&&c.matches('input[data-check]')&&window.toggleDone)window.toggleDone(c)});
 window.addEventListener('beforeunload',e=>{if(running||elapsed>0){e.preventDefault();e.returnValue=''}});
-$('importData').onclick=()=>$('importFile').click();
-$('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.schedule)||!Array.isArray(d.sessions))throw 0;if(!confirm('Заменить текущие данные данными из файла?'))return;data=Object.assign({theme:'dark',notes:[],work:35,rest:5,sound:true},d);save();location.reload()}catch(err){toast('Не удалось прочитать файл резервной копии')}};r.readAsText(f);e.target.value=''};
+const toCode=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return 'IQP1:'+btoa(s)};
+const fromCode=t=>{t=t.trim();if(t.startsWith('IQP1:')){const s=atob(t.slice(5).replace(/\s+/g,''));t=new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0)))}return JSON.parse(t)};
+const daysAgo=()=>data.lastBackup?Math.floor((Date.now()-data.lastBackup)/864e5):null;
+function updateBackupHint(){const d=daysAgo(),need=data.sessions.length+data.notes.length>0&&(d===null||d>=7);$('backupHint').hidden=!need;if(need)$('backupText').textContent=d===null?'Резервной копии ещё нет. Сохрани прогресс, чтобы не потерять его.':'Последняя резервная копия — '+d+' дн. назад. Пора обновить.'}
+function renderDataInfo(){const d=daysAgo();$('dataInfo').textContent='Сейчас сохранено: занятий — '+data.sessions.length+', заметок — '+data.notes.length+'. '+(d===null?'Резервная копия ещё не делалась.':'Последняя копия: '+new Date(data.lastBackup).toLocaleDateString('ru-RU')+(d?' ('+d+' дн. назад).':' (сегодня).'))}
+function setSettingsTab(t){document.querySelectorAll('[data-stab]').forEach(b=>b.classList.toggle('active',b.dataset.stab===t));$('setMain').hidden=t!=='main';$('setData').hidden=t!=='data';if(t==='data')renderDataInfo()}
+document.querySelectorAll('[data-stab]').forEach(b=>b.onclick=()=>setSettingsTab(b.dataset.stab));
+const exportObj=()=>{data.lastBackup=Date.now();save();return data};
+$('dlFile').onclick=()=>{const blob=new Blob([JSON.stringify(exportObj(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='iqanat-prep-'+todayKey(new Date())+'.json';a.click();URL.revokeObjectURL(a.href);renderDataInfo();updateBackupHint();toast('Файл скачан. Он лежит в папке «Загрузки».')};
+$('copyCode').onclick=async()=>{const code=toCode(exportObj()),box=$('exportCode');renderDataInfo();updateBackupHint();try{await navigator.clipboard.writeText(code);toast('Код скопирован. Вставь его на другом устройстве.')}catch(e){box.hidden=false;box.value=code;box.select();toast('Не удалось скопировать автоматически. Нажми Ctrl+C.')}};
+function mergeData(cur,inc){
+ const key=s=>[s.started,s.subject,s.seconds,s.scheduleId||'',s.scheduleDate||''].join('|'),seen=new Set(cur.sessions.map(key));
+ inc.sessions.forEach(s=>{if(!seen.has(key(s))){cur.sessions.push(s);seen.add(key(s))}});
+ const nid=new Set(cur.notes.map(n=>n.id));inc.notes.forEach(n=>{if(!nid.has(n.id))cur.notes.push(n)});
+ const byId=new Map(cur.schedule.map(x=>[x.id,x]));
+ inc.schedule.forEach(x=>{const m=byId.get(x.id);if(!m)cur.schedule.push(x);else m.done=Object.assign({},x.done,m.done)});
+ return cur}
+function applyImport(raw){
+ let inc;try{inc=migrate(fromCode(raw))}catch(e){inc=null}
+ if(!inc){toast('Не удалось прочитать данные. Проверь, что файл или код скопированы полностью.');return}
+ const mode=document.querySelector('input[name=impMode]:checked').value;
+ if(!confirm('В данных: занятий — '+inc.sessions.length+', заметок — '+inc.notes.length+'.\n'+(mode==='replace'?'Текущие данные будут полностью заменены.':'Данные будут добавлены к текущим.')+'\nПродолжить?'))return;
+ data=mode==='replace'?inc:mergeData(data,inc);save();sessionStorage.setItem('iqDone','1');location.reload()}
+$('loadFile').onclick=()=>$('importFile').click();
+$('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>applyImport(String(r.result));r.readAsText(f);e.target.value=''};
+$('loadCode').onclick=()=>{const t=$('pasteCode').value.trim();if(!t){toast('Сначала вставь код в поле');return}applyImport(t)};
+$('backupGo').onclick=()=>{go('settings');setSettingsTab('data')};
+if(sessionStorage.getItem('iqDone')){sessionStorage.removeItem('iqDone');toast('Данные загружены')}
 setTheme(data.theme);setPalette(data.palette);renderSchedule();renderNotes();renderHome();renderActivity();updateClock();
 </script>
 </body></html>
