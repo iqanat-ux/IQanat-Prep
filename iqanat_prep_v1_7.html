@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-palette="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101318">
+<title>IQanat Prep</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap');
+:root{font-family:"Golos Text",system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark;--bg:#101318;--panel:#181d25;--panel2:#202733;--text:#edf1f7;--muted:#9aa5b4;--line:#2a3340;--accent:#2388ed;--accent2:#55a7ff;--good:#36b37e;--shadow:0 12px 32px #0002}
+[data-theme="light"]{color-scheme:light;--bg:#f3f5f8;--panel:#fff;--panel2:#f0f3f7;--text:#202733;--muted:#697586;--line:#e1e6ed;--accent:#176fc2;--accent2:#3b8fe0;--good:#16865a;--shadow:0 10px 28px #24344b0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1280px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.brand{font-weight:700;letter-spacing:-.04em;font-size:21px}.brand span{color:var(--accent2)}.top-actions{display:flex;gap:10px;align-items:center}.icon-btn,.btn,.nav button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;padding:10px 13px}.icon-btn{width:42px;height:42px;display:grid;place-items:center}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px}.sidebar{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;height:max-content;position:sticky;top:20px}.nav{display:grid;gap:5px}.nav button{text-align:left;border:0;background:transparent;color:var(--muted);padding:12px}.nav button.active,.nav button:hover{background:var(--panel2);color:var(--text)}.nav button.active{box-shadow:inset 3px 0 var(--accent)}main{min-width:0}.page{display:none}.page.active{display:block}.heading{display:flex;justify-content:space-between;align-items:flex-end;margin:4px 0 20px;gap:12px}.heading h1{font-size:26px;letter-spacing:-.04em;margin:0 0 6px}.sub{color:var(--muted);font-size:13px}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);min-width:0}.stat-label{color:var(--muted);font-size:12px}.stat-value{font-size:28px;font-weight:650;letter-spacing:-.04em;margin-top:8px}.section-title{font-size:15px;font-weight:600;margin:0 0 14px}.split{grid-template-columns:1.15fr .85fr}.subject-list{display:grid;gap:12px}.subject-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.subject-name{font-size:13px;font-weight:500}.subject-time{font-size:12px;color:var(--muted)}.bar{height:7px;border-radius:10px;background:var(--panel2);overflow:hidden;grid-column:1/-1}.bar i{display:block;height:100%;background:var(--accent);border-radius:10px}.today-list{display:grid;gap:9px}.lesson{display:flex;justify-content:space-between;gap:10px;padding:12px;background:var(--panel2);border-radius:12px;font-size:13px}.lesson small{color:var(--muted)}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.small{padding:7px 10px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.field{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 11px;min-width:0}.field:focus{outline:2px solid var(--accent);outline-offset:1px}.schedule{width:100%;border-collapse:collapse;font-size:13px}.schedule th,.schedule td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line)}.schedule th{color:var(--muted);font-weight:500;font-size:11px}.schedule tr:last-child td{border-bottom:0}.done{accent-color:var(--good);width:17px;height:17px}.timer-wrap{max-width:600px;margin:20px auto;text-align:center}.mode-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:26px}.mode-tabs button{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 16px;border-radius:10px}.mode-tabs button.active{background:var(--panel2);color:var(--text);border-color:var(--accent)}.clock{font-size:clamp(64px,12vw,100px);font-weight:600;letter-spacing:-.07em;font-variant-numeric:tabular-nums;line-height:1.1;margin:12px 0}.timer-ring{width:min(390px,80vw);aspect-ratio:1;border-radius:50%;border:7px solid var(--panel2);border-top-color:var(--accent);display:flex;flex-direction:column;justify-content:center;align-items:center;margin:0 auto 24px}.timer-ring.rest{border-top-color:var(--good)}.timer-controls{justify-content:center}.heatmap-scroll{overflow-x:auto;padding-bottom:8px}.heatmap{display:grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;grid-auto-columns:12px;gap:4px;width:max-content}.cell{width:12px;height:12px;border-radius:3px;background:var(--panel2);border:0;padding:0}.cell[data-level="1"]{background:#174b75}.cell[data-level="2"]{background:#176aa8}.cell[data-level="3"]{background:#2088d7}.cell[data-level="4"]{background:#48aaff}.heat-legend{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:11px}.heat-legend .cell{display:block}.month-labels{display:flex;gap:22px;color:var(--muted);font-size:11px;margin:0 0 9px 24px}.day-labels{display:grid;grid-template-rows:repeat(7,12px);gap:4px;margin-right:8px;color:var(--muted);font-size:10px}.heat-layout{display:flex}.activity-detail{margin-top:14px;padding:12px;background:var(--panel2);border-radius:12px;color:var(--muted);font-size:13px}.empty{color:var(--muted);font-size:13px;padding:14px 0}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line)}.settings-row:last-child{border:0}.mobile-nav{display:none}.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:11px 16px;border-radius:10px;font-size:13px;display:none;z-index:10}
+
+.week-plan{display:grid;gap:10px}
+.day-group{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--panel)}
+.day-heading{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:var(--panel2);font-size:13px;font-weight:600}
+.day-count{font-size:11px;color:var(--muted);font-weight:400}
+.plan-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:12px 14px;border-top:1px solid var(--line)}
+.plan-item:first-of-type{border-top:0}
+.plan-subject{font-size:13px;font-weight:500;min-width:0}
+.plan-duration{font-size:12px;color:var(--muted);white-space:nowrap}
+.plan-actions{display:flex;align-items:center;gap:10px}
+.plan-edit{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:6px 9px;font-size:11px}
+.plan-edit:hover{color:var(--text);background:var(--panel2)}
+.editor{margin-top:16px;padding:16px;border:1px solid var(--accent);border-radius:14px;background:var(--panel2)}
+.editor[hidden]{display:none}
+.editor h3{font-size:14px;margin:0 0 13px}
+.editor-grid{display:grid;grid-template-columns:1.2fr 1.2fr .8fr;gap:10px}
+.editor-field{display:grid;gap:6px;font-size:11px;color:var(--muted)}
+.editor-field .field{width:100%}
+.editor-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:13px}
+.theme-glyph{width:17px;height:17px;display:block;position:relative}
+.theme-glyph:before{content:"";position:absolute;width:13px;height:13px;border:1.8px solid currentColor;border-radius:50%;left:1px;top:1px}
+[data-theme="dark"] .theme-glyph:before{box-shadow:inset -4px -1px 0 0 var(--panel);border-color:var(--accent2);transform:translate(3px,-2px);background:var(--panel)}
+[data-theme="light"] .theme-glyph:before{border-color:#b7791f;box-shadow:0 0 0 3px #b7791f22}
+@media(max-width:760px){.plan-item{grid-template-columns:minmax(0,1fr) auto;gap:7px}.plan-actions{grid-column:1/-1;justify-content:space-between}.editor-grid{grid-template-columns:1fr 1fr}.editor-grid .wide{grid-column:1/-1}}
+
+
+/* v1.2 — visual refinement */
+.app{max-width:1320px;padding-top:28px}
+.top{padding:0 2px 16px;border-bottom:1px solid var(--line)}
+.brand{font-size:20px;letter-spacing:-.055em}
+.sidebar{padding:10px;border-radius:16px}
+.nav button{border-radius:10px;font-size:13px;transition:background .15s,color .15s}
+.nav button.active{box-shadow:inset 3px 0 var(--accent);font-weight:600}
+.card{box-shadow:none;transition:border-color .15s}
+.card:hover{border-color:color-mix(in srgb,var(--line),var(--accent) 18%)}
+.heading{margin:8px 0 22px}
+.heading h1{font-size:28px}
+.btn,.field,.icon-btn{transition:border-color .15s,background .15s,transform .15s}
+.btn:hover,.icon-btn:hover{border-color:var(--accent)}
+.btn:active,.icon-btn:active{transform:translateY(1px)}
+.timer-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:14px;align-items:start}
+.timer-main{padding:22px}
+.timer-context{display:flex;align-items:end;justify-content:space-between;gap:12px;max-width:620px;margin:0 auto 14px}
+.timer-context .field{margin-top:6px;min-width:230px}
+.timer-cycle{font-size:12px;color:var(--muted);padding:10px 0}
+.timer-ring{width:min(350px,75vw);aspect-ratio:1;border-radius:50%;border:1px solid var(--line);background:var(--panel2);display:flex;flex-direction:column;justify-content:center;align-items:center;margin:20px auto 17px;position:relative}
+.timer-ring:before{content:"";position:absolute;inset:9px;border:1px solid var(--line);border-radius:50%;pointer-events:none}
+.timer-ring.rest:before{border-color:var(--good)}
+.clock{font-size:clamp(62px,9vw,88px);font-weight:600;letter-spacing:-.075em;font-variant-numeric:tabular-nums;line-height:1.12;margin:10px 0}
+.timer-progress{height:5px;max-width:440px;margin:0 auto 20px;border-radius:8px;background:var(--panel2);overflow:hidden}
+.timer-progress div{height:100%;width:0;background:var(--accent);transition:width .2s linear}
+.timer-ring.rest+.timer-progress div{background:var(--good)}
+.timer-controls{justify-content:center;gap:8px}
+.timer-controls .btn{min-width:104px}
+.timer-side{display:grid;gap:14px}
+.timer-side .card{padding:17px}
+.timer-side-value{font-size:30px;font-weight:650;letter-spacing:-.05em;margin:9px 0 3px;font-variant-numeric:tabular-nums}
+.timer-tip p{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+.mode-tabs{margin-bottom:22px}
+.mode-tabs button{min-width:130px}
+
+.plan-main{display:grid;gap:5px;min-width:0}
+.plan-note{font-size:11px;color:var(--muted);line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+.editor-field textarea{resize:vertical;min-height:76px;line-height:1.5}
+.month-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.month-card{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;background:var(--panel)}
+.month-card h3{font-size:12px;font-weight:600;margin:0 0 10px;text-transform:capitalize}
+.month-weekdays,.month-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.month-weekdays{margin-bottom:5px}
+.month-weekdays span{text-align:center;color:var(--muted);font-size:9px}
+.month-day{aspect-ratio:1;min-width:0;border:0;border-radius:4px;background:var(--panel2);color:var(--muted);font-size:9px;padding:0}
+.month-day.outside{visibility:hidden}
+.month-day[data-level="1"]{background:#174b75;color:#eaf5ff}
+.month-day[data-level="2"]{background:#176aa8;color:#fff}
+.month-day[data-level="3"]{background:#2088d7;color:#fff}
+.month-day[data-level="4"]{background:#48aaff;color:#09233a}
+.month-day.selected{outline:2px solid var(--accent2);outline-offset:1px}
+@media(max-width:900px){.month-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.month-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.month-card{padding:9px}.month-weekdays,.month-days{gap:3px}.month-day{font-size:8px}.plan-item{grid-template-columns:minmax(0,1fr) auto}.plan-main{grid-column:1/-1}}
+@media(max-width:420px){.month-grid{grid-template-columns:1fr 1fr}.month-card{padding:7px}}
+
+@media(max-width:760px){.app{padding-top:16px}.heading h1{font-size:24px}.timer-layout{grid-template-columns:1fr}.timer-main{padding:15px}.timer-side{grid-template-columns:1fr 1fr}.timer-tip{grid-column:1/-1}.timer-context{align-items:start;flex-direction:column}.timer-context .field{min-width:0;width:100%}.timer-cycle{padding:0}.timer-ring{width:min(290px,78vw);margin:16px auto}.timer-controls .btn{min-width:0;flex:1;padding:10px 8px}.mode-tabs button{flex:1;min-width:0}}
+
+@media(max-width:760px){.app{padding:16px 13px 90px}.layout{display:block}.sidebar{display:none}.top{margin-bottom:18px}.heading h1{font-size:23px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.card{padding:14px;border-radius:14px}.stat-value{font-size:22px}.split{grid-template-columns:1fr}.mobile-nav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;z-index:5;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));gap:2px}.mobile-nav button{border:0;background:transparent;color:var(--muted);font-size:10px;padding:7px 2px;border-radius:8px}.mobile-nav button.active{color:var(--accent2);background:var(--panel2)}.mobile-nav b{display:block;font-size:17px;font-weight:500;margin-bottom:3px}.schedule th,.schedule td{padding:10px 6px}.schedule{font-size:12px}.timer-wrap{margin:10px auto}.timer-ring{width:min(310px,82vw)}.month-labels{gap:12px}.heatmap{grid-auto-columns:10px;grid-template-rows:repeat(7,10px);gap:3px}.cell{width:10px;height:10px}.day-labels{grid-template-rows:repeat(7,10px);gap:3px}}
+
+/* v1.4 visual polish: softer surfaces, no harsh card outlines */
+:root{--line:transparent}
+[data-theme="light"]{--bg:#f5f6f8;--panel:#ffffff;--panel2:#f0f2f5;--muted:#737d8b;--shadow:0 5px 20px rgba(25,35,50,.045)}
+:root:not([data-theme="light"]){--bg:#11151b;--panel:#191f28;--panel2:#222a35;--muted:#a0aab8;--shadow:0 8px 24px rgba(0,0,0,.12)}
+.card{border:0;border-radius:18px;box-shadow:var(--shadow)}
+.card:hover{border-color:transparent;box-shadow:0 9px 26px rgba(0,0,0,.08)}
+.sidebar{border:0;background:var(--panel);box-shadow:var(--shadow)}
+.top{border-bottom:0}
+.nav button.active{box-shadow:none;background:var(--panel2);color:var(--text)}
+.month-grid{gap:14px}
+.month-card{border:0;border-radius:15px;background:var(--panel);box-shadow:var(--shadow);padding:14px}
+.month-card h3{font-size:12px;letter-spacing:.01em;margin-bottom:12px}
+.month-weekdays,.month-days{gap:5px}
+.month-weekdays span{font-size:10px;font-weight:500}
+.month-day{border:0;border-radius:5px;background:var(--panel2);font-weight:500;transition:transform .12s,filter .12s}
+.month-day:not(.outside):hover{filter:brightness(1.12);transform:scale(1.08)}
+.month-day.selected{outline:2px solid var(--accent2);outline-offset:2px}
+.month-day[data-level="1"]{background:#244d70;color:#e8f3ff}
+.month-day[data-level="2"]{background:#236b9f;color:#fff}
+.month-day[data-level="3"]{background:#3289c5;color:#fff}
+.month-day[data-level="4"]{background:#66b6ec;color:#102a3c}
+[data-theme="light"] .month-day[data-level="1"]{background:#d7e7f5;color:#24445e}
+[data-theme="light"] .month-day[data-level="2"]{background:#a9cce8;color:#183b59}
+[data-theme="light"] .month-day[data-level="3"]{background:#6fa9d5;color:#102f4b}
+[data-theme="light"] .month-day[data-level="4"]{background:#347fb8;color:#fff}
+.field,.btn,.plan-edit{border-color:transparent;box-shadow:inset 0 0 0 1px rgba(120,135,155,.13)}
+.field:focus,.btn:focus-visible,.plan-edit:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.day-group{border:0;background:var(--panel);box-shadow:var(--shadow)}
+.day-heading{background:var(--panel2)}
+.plan-item{border-top:1px solid rgba(130,145,165,.12)}
+.editor{border:0;background:var(--panel);box-shadow:var(--shadow)}
+.timer-ring{border:0;background:var(--panel2);box-shadow:inset 0 0 0 1px rgba(130,145,165,.12)}
+.timer-ring:before{border-color:rgba(130,145,165,.18)}
+@media(max-width:760px){.month-grid{gap:9px}.month-card{padding:10px}.month-weekdays,.month-days{gap:3px}}
+
+
+/* v1.5 */
+:root{--line:rgba(130,145,165,.16);--l1:#244d70;--l1t:#e8f3ff;--l2:#236b9f;--l2t:#fff;--l3:#3289c5;--l3t:#fff;--l4:#66b6ec;--l4t:#102a3c}
+[data-theme="light"]{--l1:#d7e7f5;--l1t:#24445e;--l2:#a9cce8;--l2t:#183b59;--l3:#6fa9d5;--l3t:#102f4b;--l4:#347fb8;--l4t:#fff}
+:root .month-day[data-level="1"],:root .cell[data-level="1"]{background:var(--l1);color:var(--l1t)}
+:root .month-day[data-level="2"],:root .cell[data-level="2"]{background:var(--l2);color:var(--l2t)}
+:root .month-day[data-level="3"],:root .cell[data-level="3"]{background:var(--l3);color:var(--l3t)}
+:root .month-day[data-level="4"],:root .cell[data-level="4"]{background:var(--l4);color:var(--l4t)}
+.month-day{font-size:10px}.month-day.today{box-shadow:inset 0 0 0 1.5px var(--accent2);font-weight:700}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;flex:none}
+label.lesson{cursor:pointer;align-items:center}
+.nav button:focus-visible,.mobile-nav button:focus-visible,.month-day:focus-visible,.mode-tabs button:focus-visible,.icon-btn:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.bar i{transition:width .3s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.note-form textarea{width:100%;min-height:96px;resize:vertical;line-height:1.5}
+.notes-grid{display:grid;gap:10px}
+.note-card{background:var(--panel2);border-radius:14px;padding:14px;display:grid;gap:9px;min-width:0}
+.note-card.pinned{box-shadow:inset 3px 0 var(--accent)}
+.note-card textarea{width:100%;resize:vertical;line-height:1.5}
+.note-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:600}
+.note-head small{color:var(--muted);font-weight:400;white-space:nowrap}
+.note-text{font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.note-actions{display:flex;gap:8px;flex-wrap:wrap}
+.lesson span small{display:block;margin-top:4px;line-height:1.45;white-space:pre-wrap}
+.plan-note{font-size:12.5px;line-height:1.5;white-space:pre-wrap}
+:root[data-palette="blue"]:not([data-theme="light"]){--bg:#0e121b;--panel:#151b27;--panel2:#1d2535;--text:#e8ecf5;--muted:#98a2b8;--accent:#5a78ee;--accent2:#8fa6ff;--on-accent:#fff;--good:#4fb58a;--l1:#25305a;--l1t:#dfe6ff;--l2:#34478f;--l2t:#fff;--l3:#4a63c9;--l3t:#fff;--l4:#8fa6ff;--l4t:#0e1430;}
+:root[data-theme="light"][data-palette="blue"]{--bg:#f3f5fa;--panel:#ffffff;--panel2:#eceff6;--text:#1b2233;--muted:#66708a;--accent:#3454d1;--accent2:#3454d1;--on-accent:#fff;--good:#1f8a5f;--l1:#dfe5fa;--l1t:#2a3566;--l2:#b7c4f2;--l2t:#1e2b66;--l3:#7e95e6;--l3t:#14215c;--l4:#3454d1;--l4t:#fff;}
+:root[data-palette="green"]:not([data-theme="light"]){--bg:#0e1511;--panel:#141d18;--panel2:#1c2822;--text:#e6efe9;--muted:#92a79b;--accent:#36895f;--accent2:#6fcf9b;--on-accent:#fff;--good:#d6a84a;--l1:#1f3a2c;--l1t:#d9efe2;--l2:#2a5b42;--l2t:#fff;--l3:#3a8560;--l3t:#fff;--l4:#7fd1a4;--l4t:#0b2217;}
+:root[data-theme="light"][data-palette="green"]{--bg:#f2f5f0;--panel:#ffffff;--panel2:#e9eee6;--text:#1a251f;--muted:#5f7167;--accent:#2b7a50;--accent2:#2b7a50;--on-accent:#fff;--good:#a87a1c;--l1:#dcebe0;--l1t:#25442f;--l2:#b0d4bc;--l2t:#17432a;--l3:#6fb08a;--l3t:#0f2e1c;--l4:#2b7a50;--l4t:#fff;}
+:root[data-palette="gray"]:not([data-theme="light"]){--bg:#131313;--panel:#1b1b1b;--panel2:#252525;--text:#ececec;--muted:#9a9a9a;--accent:#e4e4e4;--accent2:#f2f2f2;--on-accent:#161616;--good:#8fb89a;--l1:#2d2d2d;--l1t:#ddd;--l2:#4a4a4a;--l2t:#fff;--l3:#787878;--l3t:#fff;--l4:#d0d0d0;--l4t:#161616;}
+:root[data-theme="light"][data-palette="gray"]{--bg:#f4f4f3;--panel:#ffffff;--panel2:#ececea;--text:#1c1c1c;--muted:#6b6b6b;--accent:#2b2b2b;--accent2:#2b2b2b;--on-accent:#fff;--good:#4f7d5e;--l1:#e4e4e2;--l1t:#444;--l2:#c4c4c1;--l2t:#333;--l3:#8e8e8a;--l3t:#fff;--l4:#2b2b2b;--l4t:#fff;}
+.btn.primary{color:var(--on-accent,#fff)}
+[hidden]{display:none!important}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav button{display:flex;align-items:center;gap:11px}
+.btn,.plan-edit{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn.small .ico,.plan-edit .ico{width:14px;height:14px}
+.mobile-nav b{display:grid;place-items:center}
+[data-theme="dark"] .i-sun,[data-theme="light"] .i-moon{display:none}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{display:flex;align-items:center;gap:8px;border:0;background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 12px;font-size:13px;box-shadow:inset 0 0 0 1px rgba(130,145,165,.18)}
+.swatch i{width:14px;height:14px;border-radius:50%}
+.swatch[data-palette="blue"] i{background:#5a78ee}.swatch[data-palette="green"] i{background:#36895f}.swatch[data-palette="gray"] i{background:#8c8c8c}
+.swatch[aria-checked="true"]{box-shadow:inset 0 0 0 2px var(--accent2);font-weight:600}
+.swatch:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol><symbol id="i-schedule" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol><symbol id="i-notes" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></symbol><symbol id="i-activity" viewBox="0 0 24 24"><path d="M4 20v-7M10 20V5M16 20v-10M21 20H3"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M4 20h16"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></symbol></svg>
+<div class="app">
+<header class="top"><div class="brand">IQANAT<span> PREP</span></div><div class="top-actions"><span class="sub" id="todayLabel"></span><button class="icon-btn theme-toggle" id="themeBtn" title="Сменить тему" aria-label="Сменить тему"><svg class="ico i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button></div></header>
+<div class="layout">
+<aside class="sidebar"><nav class="nav" id="sideNav">
+<button class="active" data-page="home"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Обзор</button><button data-page="schedule"><svg class="ico" aria-hidden="true"><use href="#i-schedule"/></svg>Расписание</button><button data-page="timer"><svg class="ico" aria-hidden="true"><use href="#i-timer"/></svg>Таймеры</button><button data-page="notes"><svg class="ico" aria-hidden="true"><use href="#i-notes"/></svg>Заметки</button><button data-page="activity"><svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg>Активность</button><button data-page="settings"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg>Настройки</button>
+</nav></aside>
+<main>
+<section class="page active" id="page-home">
+<div class="heading"><div><h1>Обзор</h1><div class="sub">Твоя подготовка к IQanat</div></div><button class="btn primary" id="quickStart"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Начать занятие</button></div>
+<div class="grid stats">
+<div class="card"><div class="stat-label">Время за неделю</div><div class="stat-value" id="weekTime">0 ч</div></div>
+<div class="card"><div class="stat-label">Занятий за неделю</div><div class="stat-value" id="weekSessions">0</div></div>
+<div class="card"><div class="stat-label">Активных дней</div><div class="stat-value" id="activeDays">0</div></div>
+</div>
+<div class="grid split">
+<div class="card"><h2 class="section-title">Выполнение недельного плана</h2><div class="subject-list" id="subjectProgress"></div></div>
+<div class="card"><h2 class="section-title">Сегодня</h2><div class="today-list" id="todayLessons"></div><div class="notice">Отметь выполненное прямо здесь или запусти таймер — время попадёт в статистику само.</div></div>
+</div>
+<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h2 class="section-title" style="margin:0">Последние занятия</h2><button class="btn small" data-go="activity">Вся активность</button></div><div id="recentSessions"></div></div>
+</section>
+<section class="page" id="page-schedule">
+<div class="heading"><div><h1>Расписание</h1><div class="sub">Недельный учебный план</div></div><button class="btn primary" id="addLesson"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Добавить</button></div>
+<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 class="section-title" style="margin:0">Твоя неделя</h2><span class="sub"></span></div><div id="scheduleBody" class="week-plan"></div><div id="lessonEditor" class="editor" hidden></div><div class="notice">Отметка «Выполнено» записывается на дату этого дня недели, даже если ты ставишь её позже.</div></div>
+</section>
+<section class="page" id="page-timer">
+<div class="heading"><div><h1>Таймеры</h1><div class="sub">Фокус на одной задаче за раз</div></div></div>
+<div class="timer-layout">
+<div class="card timer-main">
+ <div class="mode-tabs"><button class="active" data-mode="stopwatch">Секундомер</button><button data-mode="pomodoro">Pomodoro</button></div>
+ <div class="timer-context"><div><div class="sub">Текущий предмет</div><select class="field" id="timerSubject"><option>Математическая грамотность</option><option>Химия</option><option>English</option><option>Критическое мышление</option></select></div><div class="timer-cycle" id="cycleInfo">Режим свободного времени</div></div>
+ <div class="timer-ring" id="timerRing"><div class="sub" id="timerCaption">Секундомер</div><div class="clock" id="clock">00:00</div><div class="sub" id="timerSub">Готов к работе</div></div>
+ <div class="timer-progress"><div id="timerProgress"></div></div>
+ <div class="row timer-controls"><button class="btn primary" id="timerStart"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Старт</button><button class="btn" id="timerReset"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>Сбросить</button><button class="btn" id="timerSave"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Сохранить</button><button class="btn" id="timerSkip" hidden><svg class="ico" aria-hidden="true"><use href="#i-skip"/></svg>Пропустить этап</button></div>
+ <div class="row" style="margin-top:16px;flex-wrap:nowrap"><input class="field" id="quickNote" maxlength="500" placeholder="Быстрая заметка по этому предмету…" style="flex:1"><button class="btn" id="quickNoteBtn">В заметки</button></div>
+ <div class="notice" id="pomInfo">Секундомер считает фактическое время. Пауза не сохраняет занятие автоматически — используй кнопку «Сохранить».</div>
+</div>
+<div class="timer-side">
+ <div class="card"><div class="sub">Сегодня</div><div class="timer-side-value" id="todayFocus">0 мин</div><div class="sub">учебного времени</div></div>
+ <div class="card"><div class="sub">Циклы Pomodoro</div><div class="timer-side-value" id="cycleCount">0</div><div class="sub">завершённых фокус-сессий</div></div>
+ </div>
+</div>
+</section>
+<section class="page" id="page-notes">
+<div class="heading"><div><h1>Заметки</h1><div class="sub">Формулы, ошибки, что повторить</div></div></div>
+<div class="card note-form"><div class="row" style="margin-bottom:10px"><select class="field" id="noteSubject" aria-label="Предмет"></select></div><textarea class="field" id="noteText" maxlength="2000" placeholder="Что запомнить? Ctrl+Enter — сохранить"></textarea><div class="editor-actions"><button class="btn primary" id="noteAdd"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Сохранить заметку</button></div></div>
+<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 class="section-title" style="margin:0">Мои заметки</h2><div class="row"><input class="field" id="noteSearch" type="search" placeholder="Поиск" aria-label="Поиск по заметкам"><select class="field" id="noteFilter" aria-label="Фильтр по предмету"></select></div></div><div class="notes-grid" id="noteList"></div></div>
+<div class="card" style="margin-top:14px"><h2 class="section-title">Заметки к занятиям</h2><div class="notes-grid" id="lessonNotes"></div></div>
+</section>
+<section class="page" id="page-activity">
+<div class="heading"><div><h1>Активность</h1><div class="sub">Каждая точка — один день подготовки</div></div><select class="field" id="yearSelect"></select></div>
+<div class="grid stats">
+<div class="card"><div class="stat-label">Всего учебного времени</div><div class="stat-value" id="totalTime">0 ч</div></div>
+<div class="card"><div class="stat-label">Учебных дней</div><div class="stat-value" id="totalDays">0</div></div>
+<div class="card"><div class="stat-label">Среднее за активный день</div><div class="stat-value" id="averageTime">0 мин</div></div>
+</div>
+<div class="card"><h2 class="section-title">Календарь активности</h2><div class="month-grid" id="monthGrid"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><div class="heat-legend">Меньше <i class="cell"></i><i class="cell" data-level="1"></i><i class="cell" data-level="2"></i><i class="cell" data-level="3"></i><i class="cell" data-level="4"></i> Больше</div></div><div class="activity-detail" id="dayDetail">Выбери день, чтобы посмотреть занятия.</div></div>
+<div class="card" style="margin-top:14px"><h2 class="section-title">История занятий</h2><div id="sessionHistory"></div></div>
+</section>
+<section class="page" id="page-settings">
+<div class="heading"><div><h1>Настройки</h1><div class="sub">Настрой сервис под себя</div></div></div>
+<div class="card">
+<div class="settings-row"><div><b>Оформление</b><div class="sub">Светлая или тёмная тема</div></div><select class="field" id="themeSelect"><option value="dark">Тёмная</option><option value="light">Светлая</option></select></div>
+<div class="settings-row"><div><b>Цвет</b><div class="sub">Палитра интерфейса</div></div><div class="swatches" role="radiogroup" aria-label="Цветовая палитра"><button class="swatch" role="radio" data-palette="blue"><i></i>Синяя</button><button class="swatch" role="radio" data-palette="green"><i></i>Зелёная</button><button class="swatch" role="radio" data-palette="gray"><i></i>Серая</button></div></div>
+<div class="settings-row"><div><b>Работа Pomodoro</b><div class="sub">Продолжительность фокус-сессии</div></div><input class="field" id="workMinutes" type="number" min="1" max="180" value="35" style="width:85px"></div>
+<div class="settings-row"><div><b>Отдых Pomodoro</b><div class="sub">Продолжительность перерыва</div></div><input class="field" id="breakMinutes" type="number" min="1" max="60" value="5" style="width:85px"></div>
+<div class="settings-row"><div><b>Уведомление</b><div class="sub">Звук при окончании этапа таймера</div></div><input type="checkbox" id="soundToggle" checked></div>
+<div class="row" style="justify-content:space-between;margin-top:16px"><span class="row"><button class="btn" id="exportData"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Экспорт данных</button><button class="btn" id="importData"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Импорт данных</button><input type="file" id="importFile" accept="application/json,.json" hidden></span><button class="btn" id="resetData">Сбросить все данные</button></div>
+<div class="notice">Данные хранятся только в этом браузере. Чтобы не потерять прогресс или перенести его на другое устройство, сделай экспорт, а на новом устройстве — импорт.</div>
+</div>
+</section>
+</main>
+</div>
+<nav class="mobile-nav" id="mobileNav"><button class="active" data-page="home"><b><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></b>Обзор</button><button data-page="schedule"><b><svg class="ico" aria-hidden="true"><use href="#i-schedule"/></svg></b>План</button><button data-page="timer"><b><svg class="ico" aria-hidden="true"><use href="#i-timer"/></svg></b>Таймер</button><button data-page="notes"><b><svg class="ico" aria-hidden="true"><use href="#i-notes"/></svg></b>Заметки</button><button data-page="activity"><b><svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg></b>Активность</button><button data-page="settings"><b><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></b>Настройки</button></nav>
+</div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const KEY='iqanatPrepV1';
+const defaultSchedule=[
+['Воскресенье','Математическая грамотность',90],['Понедельник','Математическая грамотность',60],['Понедельник','English',30],
+['Вторник','Химия',60],['Вторник','Математическая грамотность',30],['Среда','Математическая грамотность',90],
+['Четверг','Математическая грамотность',90],['Пятница','Химия',60],['Пятница','English',30],
+['Суббота','English',45],['Суббота','Критическое мышление',45]];
+const subjects=['Математическая грамотность','Химия','English','Критическое мышление'];
+function loadData(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');return d&&Array.isArray(d.schedule)&&Array.isArray(d.sessions)?Object.assign({theme:'dark',notes:[],work:35,rest:5,sound:true},d):null}catch(e){return null}}
+let data=loadData()||{theme:'dark',schedule:defaultSchedule.map((x,i)=>({id:i+1,day:x[0],subject:x[1],minutes:x[2],done:{}})),sessions:[],notes:[],work:35,rest:5,sound:true};
+let timerMode='stopwatch',running=false,elapsed=0,remaining=0,interval=null,lastTick=0,pomoStage='work',pomoCycles=0;
+const $=id=>document.getElementById(id);
+const todayKey=d=>{let x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const dayNames=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const subjColors={'Математическая грамотность':'#5f8fd9','Химия':'#4fa98a','English':'#d29a4a','Критическое мышление':'#9a84d1'};
+const sj=n=>`<i class="dot" style="background:${subjColors[n]||'#8794a6'}"></i>${esc(n)}`;
+const allSubjects=()=>[...new Set([...subjects,...data.schedule.map(x=>x.subject)])];
+function fillSubjects(){const s=$('timerSubject'),cur=s.value;s.innerHTML=allSubjects().map(v=>`<option>${esc(v)}</option>`).join('');if(allSubjects().includes(cur))s.value=cur}
+const fmt=n=>{let h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=Math.floor(n%60);return h?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+let toastT;const toast=msg=>{let t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',2400)};
+function setTheme(v){data.theme=v;document.documentElement.dataset.theme=v; $('themeSelect').value=v; $('themeBtn').setAttribute('aria-label',v==='dark'?'Переключить на светлую тему':'Переключить на тёмную тему');save()}
+function setPalette(v){if(!['blue','green','gray'].includes(v))v='blue';data.palette=v;document.documentElement.dataset.palette=v;document.querySelectorAll('.swatch').forEach(b=>b.setAttribute('aria-checked',b.dataset.palette===v));save()}
+document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>setPalette(b.dataset.palette));
+function go(page){window.scrollTo(0,0);if(page==='timer')updateClock();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+page));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='activity')renderActivity();if(page==='home')renderHome();if(page==='notes')renderNotes()}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('todayLabel').textContent=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short'}).format(new Date());
+$('themeBtn').onclick=()=>setTheme(data.theme==='dark'?'light':'dark');$('themeSelect').onchange=e=>setTheme(e.target.value);
+function minutesFor(subject){return data.sessions.filter(s=>s.subject===subject).reduce((a,s)=>a+s.seconds,0)/60}
+function daySeconds(key){return data.sessions.filter(s=>s.date===key).reduce((a,s)=>a+s.seconds,0)}
+function renderHome(){
+let now=new Date(),monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));monday.setHours(0,0,0,0);let keys=Array.from({length:7},(_,i)=>{let d=new Date(monday);d.setDate(d.getDate()+i);return todayKey(d)}),week=data.sessions.filter(s=>keys.includes(s.date)),secs=week.reduce((a,s)=>a+s.seconds,0);
+$('weekTime').textContent=(secs/3600).toFixed(1)+' ч';$('weekSessions').textContent=week.length;$('activeDays').textContent=new Set(week.map(s=>s.date)).size;
+$('subjectProgress').innerHTML=allSubjects().map(sub=>{let plan=data.schedule.filter(x=>x.subject===sub).reduce((a,x)=>a+x.minutes,0),done=week.filter(x=>x.subject===sub).reduce((a,x)=>a+x.seconds,0)/60,pct=plan?Math.min(100,done/plan*100):0;return `<div class="subject-row"><span class="subject-name">${sj(sub)}</span><span class="subject-time">${Math.round(done)} / ${plan} мин</span><div class="bar"><i style="width:${pct}%"></i></div></div>`}).join('');
+let today=dayNames[now.getDay()],lessons=data.schedule.filter(x=>x.day===today);$('todayLessons').innerHTML=lessons.length?lessons.map(x=>{const tk=todayKey(now);return `<label class="lesson"><span class="row" style="gap:9px;flex-wrap:nowrap"><input class="done" type="checkbox" data-check="${x.id}" data-date="${tk}" ${x.done&&x.done[tk]?'checked':''}><span>${sj(x.subject)}${x.note?`<small>${esc(x.note)}</small>`:''}</span></span><small>${x.minutes} мин</small></label>`}).join(''):'<div class="empty">На сегодня занятий по плану нет.</div>';
+let recent=[...data.sessions].sort((a,b)=>b.started-a.started).slice(0,5);$('recentSessions').innerHTML=recent.length?recent.map(s=>`<div class="lesson" style="margin-top:8px"><span>${sj(s.subject)}<br><small>${new Date(s.started).toLocaleDateString('ru-RU')}</small></span><b>${Math.round(s.seconds/60)} мин</b></div>`).join(''):'<div class="empty">Здесь появятся занятия после работы с таймером.</div>';
+}
+function dateForScheduleDay(day){
+ const now=new Date(),monday=new Date(now);
+ monday.setHours(12,0,0,0);
+ monday.setDate(now.getDate()-((now.getDay()+6)%7));
+ const index=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'].indexOf(day);
+ monday.setDate(monday.getDate()+Math.max(0,index));
+ return monday;
+}
+function renderSchedule(){
+ fillSubjects();
+ const order=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+ $('scheduleBody').innerHTML=order.map(day=>{
+  const lessons=data.schedule.filter(x=>x.day===day);
+  if(!lessons.length)return '';
+  const date=dateForScheduleDay(day),key=todayKey(date);
+  return `<section class="day-group"><div class="day-heading"><span>${day}</span><span class="day-count">${date.toLocaleDateString('ru-RU',{day:'numeric',month:'short'})} · ${lessons.length} ${lessons.length===1?'занятие':'занятия'}</span></div>${lessons.map(x=>`<div class="plan-item"><div class="plan-main"><span class="plan-subject">${sj(x.subject)}</span>${x.note?`<span class="plan-note">${x.note.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span>`:''}</div><span class="plan-duration">${x.minutes} мин</span><div class="plan-actions"><label class="row" style="gap:6px;font-size:11px;color:var(--muted)"><input class="done" type="checkbox" ${x.done&&x.done[key]?'checked':''} data-check="${x.id}" data-date="${key}"> Выполнено</label><button class="plan-edit" data-edit="${x.id}">${ic('edit')}Изменить</button></div></div>`).join('')}</section>`;
+ }).join('')||'<div class="empty">Расписание пока пустое. Добавь первое занятие.</div>';
+ window.toggleDone=function(c){
+  const x=data.schedule.find(a=>a.id==c.dataset.check),key=c.dataset.date;
+  if(!x.done)x.done={};
+  if(c.checked){
+   x.done[key]=true;
+   const targetDate=new Date(key+'T12:00:00');
+   data.sessions=data.sessions.filter(s=>!(s.scheduleId==x.id&&s.scheduleDate===key));
+   data.sessions.push({subject:x.subject,seconds:x.minutes*60,date:key,started:targetDate.getTime(),manual:true,scheduleId:x.id,scheduleDate:key,note:x.note||''});
+  }else{
+   delete x.done[key];
+   data.sessions=data.sessions.filter(s=>!(s.scheduleId==x.id&&s.scheduleDate===key));
+  }
+  save();renderHome();renderSchedule();renderActivity();
+  toast(c.checked?'Занятие записано на '+new Date(key+'T12:00:00').toLocaleDateString('ru-RU'):'Отметка снята, запись удалена');
+ };
+ document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openLessonEditor(Number(b.dataset.edit)));
+}
+function openLessonEditor(id=null){
+ const x=id===null?null:data.schedule.find(a=>a.id===id),box=$('lessonEditor');
+ box.hidden=false;
+ box.innerHTML=`<h3>${x?'Редактирование занятия':'Новое занятие'}</h3>
+ <div class="editor-grid">
+ <label class="editor-field wide">Название предмета<select class="field" id="editSubject">${subjects.map(v=>`<option ${x&&x.subject===v?'selected':''}>${v}</option>`).join('')}<option value="custom" ${x&&!subjects.includes(x.subject)?'selected':''}>Другое название…</option></select></label>
+ <label class="editor-field" id="customWrap" ${x&&subjects.includes(x.subject)?'hidden':''}>Своё название<input class="field" id="customSubject" maxlength="50" value="${x&&!subjects.includes(x.subject)?esc(x.subject):''}" placeholder="Название предмета"></label>
+ <label class="editor-field">День недели<select class="field" id="editDay">${dayNames.slice(1).concat(dayNames[0]).map(v=>`<option ${x&&x.day===v?'selected':''}>${v}</option>`).join('')}</select></label>
+ <label class="editor-field">Время, минут<input class="field" id="editMinutes" type="number" min="1" max="600" value="${x?x.minutes:45}"></label>
+ <label class="editor-field wide" style="grid-column:1/-1">Заметка к уроку<textarea class="field" id="editNote" rows="3" maxlength="1000" placeholder="Например: повторить пропорции, решить задачи 5–10…">${x&&x.note?x.note.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'):''}</textarea></label>
+ </div><div class="editor-actions">${x?'<button class="btn" id="deleteLesson">Удалить</button>':''}<button class="btn" id="cancelEditor">Отмена</button><button class="btn primary" id="saveLesson">Сохранить</button></div>`;
+ const subject=$('editSubject'),custom=$('customWrap');
+ subject.onchange=()=>{custom.hidden=subject.value!=='custom'};
+ $('cancelEditor').onclick=()=>{box.hidden=true;box.innerHTML=''};
+ $('saveLesson').onclick=()=>{
+   let name=subject.value==='custom'?$('customSubject').value.trim():subject.value;
+   let mins=Number($('editMinutes').value),note=$('editNote').value.trim();
+   if(!name||!Number.isInteger(mins)||mins<1||mins>600){toast('Проверь название и длительность (1–600 минут)');return}
+   if(x){x.subject=name;x.day=$('editDay').value;x.minutes=mins;x.note=note;data.sessions.forEach(s=>{if(s.scheduleId===x.id){s.subject=name;s.note=note}})}
+   else data.schedule.push({id:Date.now(),day:$('editDay').value,subject:name,minutes:mins,note,done:{}});
+   save();box.hidden=true;box.innerHTML='';renderSchedule();renderHome();toast('Расписание сохранено');
+ };
+ if(x)$('deleteLesson').onclick=()=>{
+   if(!confirm('Удалить это занятие из расписания и связанные отметки?'))return;
+   data.schedule=data.schedule.filter(a=>a.id!==x.id);
+   data.sessions=data.sessions.filter(a=>a.scheduleId!==x.id);
+   save();box.hidden=true;box.innerHTML='';renderSchedule();renderHome();renderActivity();toast('Занятие удалено');
+ };
+ box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('addLesson').onclick=()=>openLessonEditor();
+function renderActivity(){
+ const year=Number($('yearSelect').value)||new Date().getFullYear();
+ const monthNames=Array.from({length:12},(_,m)=>new Intl.DateTimeFormat('ru-RU',{month:'long'}).format(new Date(year,m,1)));
+ let html='';
+ for(let m=0;m<12;m++){
+  const first=new Date(year,m,1),count=new Date(year,m+1,0).getDate(),offset=(first.getDay()+6)%7;
+  let cells='';
+  for(let i=0;i<offset;i++)cells+='<span class="month-day outside"></span>';
+  for(let d=1;d<=count;d++){
+   const date=new Date(year,m,d),key=todayKey(date),mins=daySeconds(key)/60;
+   const level=mins===0?0:mins<30?1:mins<60?2:mins<100?3:4;
+   cells+=`<button class="month-day${key===todayKey(new Date())?' today':''}" data-level="${level}" data-date="${key}" title="${date.toLocaleDateString('ru-RU')}: ${Math.round(mins)} мин">${d}</button>`;
+  }
+  html+=`<section class="month-card"><h3>${monthNames[m]}</h3><div class="month-weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="month-days">${cells}</div></section>`;
+ }
+ $('monthGrid').innerHTML=html;
+ document.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.month-day.selected').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
+  const k=b.dataset.date,s=data.sessions.filter(x=>x.date===k),date=new Date(k+'T12:00:00');
+  $('dayDetail').innerHTML=`<b>${date.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</b><br>${Math.round(daySeconds(k)/60)} минут · ${s.length} занятий${s.length?'<br>'+s.map(x=>`${esc(x.subject)}: ${Math.round(x.seconds/60)} мин${x.note?' — '+esc(x.note):''}`).join('<br>'):''}`;
+ });
+ const total=data.sessions.reduce((a,s)=>a+s.seconds,0),active=new Set(data.sessions.map(s=>s.date)).size;
+ $('totalTime').textContent=(total/3600).toFixed(1)+' ч';$('totalDays').textContent=active;$('averageTime').textContent=active?Math.round(total/60/active)+' мин':'0 мин';
+ const history=[...data.sessions].sort((a,b)=>b.started-a.started);
+ $('sessionHistory').innerHTML=history.length?history.map(s=>`<div class="lesson" style="margin-top:8px"><span>${sj(s.subject)}<br><small>${new Date(s.started).toLocaleString('ru-RU')}${s.note?'<br>'+esc(s.note):''}</small></span><b>${Math.round(s.seconds/60)} мин</b></div>`).join(''):'<div class="empty">Пока нет записей.</div>';
+}
+let ys=$('yearSelect');const cy=new Date().getFullYear();[cy+1,cy,cy-1].forEach(y=>{let o=document.createElement('option');o.value=y;o.textContent=y;ys.append(o)});ys.value=cy;ys.onchange=renderActivity;
+function updateClock(){
+ let value=timerMode==='stopwatch'?elapsed:remaining;
+ $('clock').textContent=fmt(value);
+ $('timerCaption').textContent=timerMode==='stopwatch'?'Секундомер':pomoStage==='work'?'Фокус-сессия':'Перерыв';
+ $('timerSub').textContent=running?'Идёт отсчёт':timerMode==='pomodoro'?(pomoStage==='work'?'Готов к работе':'Можно отдохнуть'):'Готов к работе';
+ $('timerRing').classList.toggle('rest',timerMode==='pomodoro'&&pomoStage==='break');
+ $('timerStart').innerHTML=running?ic('pause')+'Пауза':ic('play')+'Старт';
+ $('timerSkip').hidden=timerMode!=='pomodoro';
+ $('timerSave').disabled=timerMode!=='stopwatch'||elapsed<1;
+ $('cycleInfo').textContent=timerMode==='pomodoro'?`Этап ${pomoStage==='work'?'работа':'отдых'} · ${pomoCycles} завершено`:'Режим свободного времени';
+ let total=timerMode==='stopwatch'?Math.max(elapsed,1):(pomoStage==='work'?data.work:data.rest)*60;
+ let pct=timerMode==='stopwatch'?0:Math.max(0,Math.min(100,(1-remaining/total)*100));
+ $('timerProgress').style.width=pct+'%';
+ $('cycleCount').textContent=pomoCycles;
+ document.title=running?fmt(value)+' · IQanat Prep':'IQanat Prep';
+ $('todayFocus').textContent=Math.round(data.sessions.filter(x=>x.date===todayKey(new Date())).reduce((a,x)=>a+x.seconds,0)/60)+' мин';
+}
+function sound(){if(!data.sound)return;try{let ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=660;g.gain.value=.07;o.start();o.stop(ctx.currentTime+.2)}catch(e){}}
+function recordSession(secs,startedAt=Date.now()-secs*1000){
+ if(secs<1)return;
+ data.sessions.push({subject:$('timerSubject').value,seconds:secs,date:todayKey(new Date(startedAt)),started:startedAt});
+ save();renderHome();renderActivity();updateClock();
+}
+function finishSegment(){
+ sound();
+ if(pomoStage==='work'){
+  const secs=data.work*60;recordSession(secs,Date.now()-secs*1000);pomoCycles++;
+  pomoStage='break';remaining=data.rest*60;toast('Фокус-сессия завершена. Начался перерыв.');
+ }else{
+  pomoStage='work';remaining=data.work*60;toast('Перерыв завершён. Можно начинать следующий цикл.');
+ }
+ updateClock();
+}
+function stopInterval(){running=false;if(interval){clearInterval(interval);interval=null}}
+function startPause(){
+ if(running){stopInterval();updateClock();return}
+ if(timerMode==='pomodoro'&&remaining<=0)remaining=(pomoStage==='work'?data.work:data.rest)*60;
+ running=true;lastTick=Date.now();
+ interval=setInterval(()=>{
+  const now=Date.now(),delta=Math.max(0,Math.floor((now-lastTick)/1000));if(!delta)return;lastTick+=delta*1000;
+  if(timerMode==='stopwatch')elapsed+=delta;
+  else{remaining-=delta;if(remaining<=0){remaining=0;stopInterval();finishSegment()}}
+  updateClock();
+ },200);
+ updateClock();
+}
+$('timerStart').onclick=startPause;
+$('timerReset').onclick=()=>{
+ if(running)stopInterval();
+ if(timerMode==='stopwatch')elapsed=0;
+ else{pomoStage='work';remaining=data.work*60;pomoCycles=0}
+ updateClock();toast('Таймер сброшен');
+};
+$('timerSave').onclick=()=>{
+ if(timerMode!=='stopwatch'||elapsed<1)return;
+ if(running)stopInterval();
+ const value=elapsed;elapsed=0;recordSession(value);updateClock();toast('Время сохранено в статистике');
+};
+$('timerSkip').onclick=()=>{
+ if(timerMode!=='pomodoro')return;
+ if(running)stopInterval();
+ if(pomoStage==='work'){pomoStage='break';remaining=data.rest*60;toast('Перешли к перерыву. Незавершённая работа не записана.')}
+ else{pomoStage='work';remaining=data.work*60;toast('Перерыв пропущен. Можно работать.')}
+ updateClock();
+};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+ if(running)stopInterval();
+ timerMode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));
+ elapsed=0;pomoStage='work';remaining=data.work*60;pomoCycles=0;
+ $('pomInfo').textContent=timerMode==='pomodoro'?`${data.work} минут фокус-сессии · ${data.rest} минут отдыха. Завершённые рабочие этапы автоматически записываются.`:'Секундомер считает фактическое время. Пауза останавливает отсчёт, кнопка «Сохранить» добавляет занятие в статистику.';
+ updateClock();
+});
+$('quickStart').onclick=()=>{go('timer');const t=todayKey(new Date()),l=data.schedule.find(x=>x.day===dayNames[new Date().getDay()]&&!(x.done&&x.done[t]));if(l&&!running)$('timerSubject').value=l.subject;if(!running)startPause()};
+$('workMinutes').value=data.work;$('breakMinutes').value=data.rest;$('soundToggle').checked=data.sound;
+$('workMinutes').onchange=e=>{data.work=Math.max(1,Math.min(180,Number(e.target.value)||35));e.target.value=data.work;if(timerMode==='pomodoro'&&pomoStage==='work'&&!running)remaining=data.work*60;save();updateClock()};
+$('breakMinutes').onchange=e=>{data.rest=Math.max(1,Math.min(60,Number(e.target.value)||5));e.target.value=data.rest;if(timerMode==='pomodoro'&&pomoStage==='break'&&!running)remaining=data.rest*60;save();updateClock()};
+$('soundToggle').onchange=e=>{data.sound=e.target.checked;save()};
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='iqanat-prep-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('resetData').onclick=()=>{if(confirm('Удалить расписание и всю историю занятий? Это действие нельзя отменить.')){localStorage.removeItem(KEY);location.reload()}};
+let noteEdit=null;
+const fmtD=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
+function renderNotes(){
+ const opts=allSubjects().map(v=>`<option>${esc(v)}</option>`).join(''),a=$('noteSubject'),f=$('noteFilter'),ca=a.value,cf=f.value;
+ a.innerHTML=opts;f.innerHTML='<option value="">Все предметы</option>'+opts;
+ if(allSubjects().includes(ca))a.value=ca;if(allSubjects().includes(cf))f.value=cf;
+ const q=$('noteSearch').value.trim().toLowerCase(),sub=f.value;
+ const list=data.notes.filter(n=>(!sub||n.subject===sub)&&(!q||n.text.toLowerCase().includes(q))).sort((x,y)=>(y.pinned?1:0)-(x.pinned?1:0)||y.updated-x.updated);
+ $('noteList').innerHTML=list.length?list.map(n=>noteEdit===n.id?`<div class="note-card"><textarea class="field" id="noteEditText" rows="4" maxlength="2000">${esc(n.text)}</textarea><div class="editor-actions"><button class="btn" data-ncancel="1">Отмена</button><button class="btn primary" data-nsave="${n.id}">Сохранить</button></div></div>`:`<div class="note-card${n.pinned?' pinned':''}"><div class="note-head"><span>${sj(n.subject)}</span><small>${n.pinned?'Закреплена · ':''}${fmtD(n.updated)}</small></div><div class="note-text">${esc(n.text)}</div><div class="note-actions"><button class="plan-edit" data-npin="${n.id}">${ic('pin')}${n.pinned?'Открепить':'Закрепить'}</button><button class="plan-edit" data-nedit="${n.id}">${ic('edit')}Изменить</button><button class="plan-edit" data-ndel="${n.id}">${ic('trash')}Удалить</button></div></div>`).join(''):`<div class="empty">${data.notes.length?'Ничего не найдено.':'Заметок пока нет. Запиши формулу, ошибку или то, что нужно повторить.'}</div>`;
+ const ls=data.schedule.filter(x=>x.note);
+ $('lessonNotes').innerHTML=ls.length?ls.map(x=>`<div class="note-card"><div class="note-head"><span>${sj(x.subject)}</span><small>${esc(x.day)}</small></div><div class="note-text">${esc(x.note)}</div><div class="note-actions"><button class="plan-edit" data-lnedit="${x.id}">${ic('edit')}Изменить в расписании</button></div></div>`).join(''):'<div class="empty">У занятий в расписании пока нет заметок.</div>';
+}
+function addNote(subject,text){text=text.trim();if(!text){toast('Напиши текст заметки');return false}data.notes.push({id:Date.now(),subject,text,updated:Date.now(),pinned:false});save();return true}
+$('page-notes').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset,find=id=>data.notes.find(n=>n.id==id);
+ if(d.npin){const n=find(d.npin);n.pinned=!n.pinned;save()}
+ else if(d.nedit)noteEdit=Number(d.nedit);
+ else if(d.ncancel)noteEdit=null;
+ else if(d.nsave){const t=$('noteEditText').value.trim();if(!t){toast('Заметка пустая');return}const n=find(d.nsave);n.text=t;n.updated=Date.now();noteEdit=null;save();toast('Заметка обновлена')}
+ else if(d.ndel){if(!confirm('Удалить заметку?'))return;data.notes=data.notes.filter(n=>n.id!=d.ndel);save()}
+ else if(d.lnedit){go('schedule');openLessonEditor(Number(d.lnedit));return}
+ else return;
+ renderNotes();
+});
+$('noteAdd').onclick=()=>{if(addNote($('noteSubject').value,$('noteText').value)){$('noteText').value='';renderNotes();toast('Заметка сохранена')}};
+$('noteText').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('noteAdd').click()}};
+$('noteSearch').oninput=renderNotes;$('noteFilter').onchange=renderNotes;
+$('quickNoteBtn').onclick=()=>{if(addNote($('timerSubject').value,$('quickNote').value)){$('quickNote').value='';toast('Заметка добавлена в раздел «Заметки»')}};
+$('quickNote').onkeydown=e=>{if(e.key==='Enter')$('quickNoteBtn').click()};
+document.addEventListener('change',e=>{const c=e.target;if(c.matches&&c.matches('input[data-check]')&&window.toggleDone)window.toggleDone(c)});
+window.addEventListener('beforeunload',e=>{if(running||elapsed>0){e.preventDefault();e.returnValue=''}});
+$('importData').onclick=()=>$('importFile').click();
+$('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.schedule)||!Array.isArray(d.sessions))throw 0;if(!confirm('Заменить текущие данные данными из файла?'))return;data=Object.assign({theme:'dark',notes:[],work:35,rest:5,sound:true},d);save();location.reload()}catch(err){toast('Не удалось прочитать файл резервной копии')}};r.readAsText(f);e.target.value=''};
+setTheme(data.theme);setPalette(data.palette);renderSchedule();renderNotes();renderHome();renderActivity();updateClock();
+</script>
+</body></html>
